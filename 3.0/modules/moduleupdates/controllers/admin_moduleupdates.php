@@ -111,13 +111,13 @@ class Admin_Moduleupdates_Controller extends Admin_Controller {
 			$cp = curl_init("http://www.gallerymodules.com/gallerymodules.ini");
 			curl_setopt($cp, CURLOPT_FILE, $fp);
 			$buffer = curl_exec($cp);
-			curl_close($cp);
+			unset($cp);
 			fclose($fp);
 			
 			$cp = curl_init("http://www.gallerymodules.com/core.ini");
 			curl_setopt($cp, CURLOPT_FILE, $fp2);
 			$buffer = curl_exec($cp);
-			curl_close($cp);
+			unset($cp);
 			fclose($fp2);
 		} else {
 			fwrite($fp,file_get_contents("http://www.gallerymodules.com/gallerymodules.ini"));

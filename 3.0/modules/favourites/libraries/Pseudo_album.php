@@ -387,7 +387,7 @@ class Pseudo_album_Core {
   /**
    * Specify our rules here so that we have access to the instance of this model.
    */
-  public function validate(Validation $array=null) {
+  public function validate(?Validation $array=null) {
   }
 
 }

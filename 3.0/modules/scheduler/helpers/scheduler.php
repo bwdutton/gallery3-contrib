@@ -106,7 +106,7 @@ class scheduler_Core {
       ->find_all();
     if ($events->count()) {
       foreach ($events as $schedule) {
-        $run_date = strftime("%A, %b %e, %Y %H:%M ", $schedule->next_run_datetime);
+        $run_date = date("l, M j, Y H:i ", $schedule->next_run_datetime);
         $intervals = scheduler::intervals();
         $interval = $intervals[$schedule->interval];
         if (!empty($schedule->task_id)) {

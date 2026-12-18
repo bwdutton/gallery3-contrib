@@ -836,7 +836,6 @@ class Theme_View extends Theme_View_Core {
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
     curl_setopt($curl, CURLOPT_URL, $url);
     $contents = curl_exec($curl);
-    curl_close($curl);
 
     if ($contents):
     	return $contents;

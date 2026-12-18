@@ -121,8 +121,6 @@ class adLDAP {
 				}
 			}
 		}
-		
-		return (true);
 	}
 
 	// default destructor

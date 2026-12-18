@@ -157,7 +157,7 @@ class transcode_event_Core {
 			case 480: $destVB = 1024; $srcAB = 32 * ($fileObj->audio->channels ?: 2); break;
 			case 576: $destVB = 2048; $srcAB = 32 * ($fileObj->audio->channels ?: 2); break;
 			case 720: $destVB = 4096; $srcAB = 64 * ($fileObj->audio->channels ?: 2); break;
-			case 1080; $destVB = 8192; $srcAB = 64 * ($fileObj->audio->channels ?: 2); break;
+			case 1080: $destVB = 8192; $srcAB = 64 * ($fileObj->audio->channels ?: 2); break;
 		}
                 $destVB *= 1024;
 		$srcAB *= 1024;
