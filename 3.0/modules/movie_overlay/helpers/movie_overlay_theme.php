@@ -24,7 +24,7 @@ class movie_overlay_theme_Core {
       return t("00:00");
     }
     $cmd = escapeshellcmd($ffmpeg) . " -i " . escapeshellarg($item->file_path()) . " 2>&1";
-    $result = `$cmd`;
+    $result = shell_exec($cmd);
     if (preg_match("/Duration: (\d+):(\d+):(\d+\.\d+)/", $result, $regs)) {
       return 3600 * $regs[1] + 60 * $regs[2] + $regs[3];
     } else if (preg_match("/duration.*?:.*?(\d+)/", $result, $regs)) {

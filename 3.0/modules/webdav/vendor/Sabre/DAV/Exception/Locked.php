@@ -28,7 +28,7 @@ class Sabre_DAV_Exception_Locked extends Sabre_DAV_Exception {
      * 
      * @param Sabre_DAV_Locks_LockInfo $lock 
      */
-    public function __construct(Sabre_DAV_Locks_LockInfo $lock = null) {
+    public function __construct(?Sabre_DAV_Locks_LockInfo $lock = null) {
 
         $this->lock = $lock;
 

@@ -34,7 +34,6 @@ class Atom_Base_Core {
     }
     $this->dom->appendChild($this->element);
     $this->element_name = $element_name;
-    return $this;
   }
 
   public function get_element() {

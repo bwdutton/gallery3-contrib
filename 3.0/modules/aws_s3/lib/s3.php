@@ -1056,7 +1056,6 @@ class S3 {
 				$type = explode(';', $type);
 				$type = trim(array_shift($type));
 			}
-			finfo_close($finfo);
 
 		// If anyone is still using mime_content_type()
 		} elseif (function_exists('mime_content_type'))
@@ -1293,8 +1292,6 @@ final class S3Request {
 				'message' => curl_error($curl),
 				'resource' => $this->resource
 			];
-
-		@curl_close($curl);
 
 		// Parse body into XML
 		if ($this->response->error === false && isset($this->response->headers['type']) &&

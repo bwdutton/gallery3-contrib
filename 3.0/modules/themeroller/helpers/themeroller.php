@@ -157,8 +157,6 @@ class themeroller {
     imagesavealpha($image, true);
     imagealphablending($image, false);
     imagepng($image, $output);
-    imagedestroy($image);
-    imagedestroy($mask);
   }
 
   public static function generate_thumbnail($base, $parts, $target) {
@@ -181,13 +179,11 @@ class themeroller {
           imagesetpixel($image, $x, $y, $new_color);
         }
       }
-      imagedestroy($image_part);
     }
 
     imagesavealpha($image, true);
     imagealphablending($image, false);
     imagepng($image, $target);
-    imagedestroy($image);
   }
 
   private static function _rgb($color) {

@@ -367,7 +367,6 @@ EOT;
 		$info = curl_getinfo($ch); 
         $http_url = $info['url'];
         $http_code = $info['http_code'];
-		curl_close($ch);
 		if ($http_code == "200") {
 			message::success(t("$service has been notified about your sitemap $http_url"));
 		} else {

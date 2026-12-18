@@ -45,7 +45,7 @@ class PHPCalendar_Core {
     if ($first_day == 0) $day_names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     if ($first_day == 1) $day_names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-    [$month, $year, $month_name, $weekday] = explode(',',gmstrftime('%m,%Y,%B,%w',$first_of_month));
+    [$month, $year, $month_name, $weekday] = explode(',',gmdate('m,Y,F,w',$first_of_month));
     $weekday = ($weekday + 7 - $first_day) % 7; #adjust for $first_day
     $title   = t(date("F", mktime(0, 0, 0, $month, 1, $year))) . '&nbsp;' . $year;
 

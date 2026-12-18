@@ -213,7 +213,7 @@ class Mail_mimePart {
         $encoded =& $this->_encoded;
 
         if (!empty($this->_subparts)) {
-            mt_srand((double)microtime()*1000000);
+            mt_srand((int)((float)microtime()*1000000));
             $boundary = '=_' . md5(random_int(0, mt_getrandmax()) . microtime());
             $this->_headers['Content-Type'] .= ';' . MAIL_MIMEPART_CRLF . "\t" . 'boundary="' . $boundary . '"';
 
