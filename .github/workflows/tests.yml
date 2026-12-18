@@ -11,15 +11,35 @@ jobs:
       fail-fast: false
       matrix:
         php-versions: ['8.2', '8.3', '8.4', '8.5', '8.6']
+    env:
+      extensions: mbstring, gd, mysql, xml
+      key: cache-v1
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup cache environment
+        id: extcache
+        uses: shivammathur/cache-extensions@v1
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: ${{ env.extensions }}
+          key: ${{ env.key }}
+
+      - name: Cache extensions
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.extcache.outputs.dir }}
+          key: ${{ steps.extcache.outputs.key }}
+          restore-keys: ${{ steps.extcache.outputs.key }}
 
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # ratchet:shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          extensions: mbstring, gd, mysql, xml
+          extensions: ${{ env.extensions }}
           ini-values: post_max_size=256M, max_execution_time=180
           tools: composer:v2
 
@@ -28,14 +48,14 @@ jobs:
           mkdir -p .cache
           echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
-        #- name: Cache dependencies
-        #  uses: actions/cache@v6
-        #  with:
-        #    path: |
-        #      path: ${{ steps.composer-cache.outputs.dir }}
-        #      ~/.cache
-        #    key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-        #    restore-keys: ${{ runner.os }}-composer-
+      - name: Cache dependencies
+        uses: actions/cache@v6
+        with:
+          path: |
+            ${{ steps.composer-cache.outputs.dir }}
+            ~/.cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies
         run: composer install
