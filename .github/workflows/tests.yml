@@ -5,16 +5,18 @@ on: [push, pull_request]
 jobs:
   tests:
     runs-on: self-hosted
+    container:
+      image: ubuntu:resolute # ratchet:exclude
     strategy:
       fail-fast: false
       matrix:
         php-versions: ['8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # ratchet:shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
           extensions: mbstring, gd, mysql, xml
@@ -26,14 +28,14 @@ jobs:
           mkdir -p .cache
           echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
-#      - name: Cache dependencies
-#        uses: actions/cache@v6
-#        with:
-#          path: |
-#            path: ${{ steps.composer-cache.outputs.dir }}
-#            ~/.cache
-#          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-#          restore-keys: ${{ runner.os }}-composer-
+        #- name: Cache dependencies
+        #  uses: actions/cache@v6
+        #  with:
+        #    path: |
+        #      path: ${{ steps.composer-cache.outputs.dir }}
+        #      ~/.cache
+        #    key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        #    restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies
         run: composer install
