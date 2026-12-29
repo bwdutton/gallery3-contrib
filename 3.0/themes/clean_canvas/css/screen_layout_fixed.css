@@ -68,3 +68,22 @@
   width: 880px !important;
 }
 
+
+/** *******************************************************************
+ *  10) Responsive layout
+ *********************************************************************/
+
+@media screen and (max-width: 974px) {
+  #doc4 {
+    margin: 0;
+    width: auto !important;
+  }
+
+  #g-content {
+    width: auto;
+  }
+
+  #g-sidebar {
+    left: 0;
+  }
+}

@@ -1026,3 +1026,111 @@ input[readonly] {
       margin-left: 0;
 }*/
 
+
+
+/* Responsive layout
+ *
+ * Shared rules live in lib/gallery.responsive.css
+----------------------------------------------- */
+
+/* The photo page lays the previous/next thumbnails and the info column
+   around a 640px photo, which needs roughly 1200px.  The ".g-view" prefix
+   beats the inline sizes printed by views/sobriety_styles.html.php */
+@media screen and (max-width: 1199px) {
+  .g-view #g-item {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .g-view #g-item > * {
+    min-width: 0;
+  }
+
+  .g-view #g-item #g-photo,
+  .g-view #g-item #g-movie {
+    -webkit-box-ordinal-group: 0;
+    -ms-flex-order: -1;
+    order: -1;
+    background: none;
+    display: block;
+    left: 0;
+    margin: 0 auto 15px;
+    max-width: 100%;
+  }
+
+  .g-view #g-item #g-photo img.g-resize {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .g-view #g-item .g-paginator {
+    height: auto;
+    position: static;
+    text-align: center;
+    width: auto;
+  }
+
+  .g-view #g-item .g-paginator li.g-first,
+  .g-view #g-item .g-paginator li.g-text-right {
+    display: inline-block;
+    margin: 0 5px 10px;
+    position: static;
+    vertical-align: top;
+  }
+
+  .g-view #g-item .g-paginator li.g-info {
+    background-image: none;
+    height: auto;
+    padding: 0 0 10px;
+    position: static;
+    text-align: center;
+    width: auto;
+  }
+
+  .g-view #g-item #g-info,
+  .g-view #g-item .g-block,
+  .g-view #g-item .g-block#sobriety-actions-menu {
+    background-image: none;
+    margin: 0 0 1em;
+    position: static;
+    text-align: left;
+    width: auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  div#bd {
+    padding: 10px;
+  }
+
+  #g-content > #g-info,
+  #g-content > #g-album-grid,
+  #g-content > .g-paginator,
+  #g-sidebar {
+    float: none;
+    width: auto;
+  }
+
+  #g-content > #g-album-grid {
+    margin-top: 1em;
+  }
+
+  .g-view #g-item .g-paginator li.g-first,
+  .g-view #g-item .g-paginator li.g-text-right {
+    height: 150px;
+    width: 42%;
+  }
+
+  .g-view #g-item .g-paginator li.g-first a,
+  .g-view #g-item .g-paginator li.g-text-right a {
+    -webkit-background-size: contain;
+    background-size: contain;
+  }
+}
