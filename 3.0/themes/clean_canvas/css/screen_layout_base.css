@@ -958,3 +958,106 @@ div#g-action-status {
 #g-movie {
 	zoom: 1;
 }
+
+/** *******************************************************************
+ *  10) Responsive layout
+ *
+ *  Shared grid rules live in lib/gallery.responsive.css; the container
+ *  widths are reset in screen_layout_fixed.css and screen_layout_wide.css
+ *********************************************************************/
+
+@media screen and (max-width: 974px) {
+  /* Leave room for the sidebar, which is wider than the default YUI column */
+  .yui-t5 #yui-main .yui-b {
+    margin-right: 250px;
+  }
+
+  #g-item #g-photo img.g-resize {
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #g-banner {
+    min-height: 0;
+    padding: .8em 10px;
+  }
+
+  #g-banner #g-logo {
+    display: block;
+    position: static;
+  }
+
+  #g-banner-languages {
+    float: none;
+    margin-top: 0;
+    position: static;
+  }
+
+  #g-banner #g-quick-search-form {
+    clear: both;
+    float: none;
+    margin-top: .5em;
+  }
+
+  #g-banner #g-quick-search-form ul {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
+
+  #g-banner #g-quick-search-form li:first-child {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+  }
+
+  #g-banner #g-quick-search-form input[type='text'] {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  #g-site-menu,
+  .rtl #g-site-menu {
+    clear: both;
+    margin-top: .8em;
+    position: static;
+  }
+
+  .yui-t5 #yui-main .yui-b {
+    margin-right: 0;
+  }
+
+  .g-view #g-content {
+    padding: 0 10px;
+  }
+
+  .g-view #g-sidebar {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    left: 0;
+    top: 0;
+  }
+
+  #g-photo,
+  #g-comments {
+    padding: 10px 0;
+  }
+
+  #g-footer {
+    padding: 10px;
+  }
+
+  /* Two thumbnails per row; overrides the per-album width set in page.html.php */
+  body .g-view #g-content #g-album-grid .g-item {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    padding: .6em 4px;
+    width: 50%;
+  }
+}

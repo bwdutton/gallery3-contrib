@@ -22,6 +22,7 @@ if (isset($_GET['ajax'])) {
   <head>
     <title>Photo page</title>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content="1;url=<?=end($parents)->url()?>#img=<?=$i?>&amp;viewMode=detail&amp;redirected=true" />
     <?= $theme->head() ?>
   </head>
@@ -36,6 +37,7 @@ if (isset($_GET['ajax'])) {
 <html xmlns="http://www.w3.org/1999/xhtml" <?= $theme->html_attributes() ?> xml:lang="en" lang="en">
   <head>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <?php $theme->start_combining("script,css") ?>
     <title>
@@ -104,6 +106,7 @@ if (isset($_GET['ajax'])) {
     <?= $theme->css("screen.css") ?>
     <?= $theme->css("imageflow.packed.css") ?>
     <?= $theme->css("pear.css") ?>
+    <?= $theme->css("gallery.responsive.css") ?>
 
     <!-- LOOKING FOR YOUR JAVASCRIPT? It's all been combined into the link below -->
     <?= $theme->get_combined("script") ?>

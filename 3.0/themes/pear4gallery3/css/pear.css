@@ -880,3 +880,37 @@ color: #fff;
 #detail_comment.half:hover { background-position:-140px -20px; }
 #detail_comment.half.disable { background-position:-140px -41px; }
 
+
+/************************ RESPONSIVE LAYOUT **************************/
+
+@media screen and (max-width: 974px) {
+  #footerWrapper {
+    min-width: 0;
+  }
+
+  /* Let wrapped breadcrumb buttons grow the bar instead of hiding
+     the Show Options button below it */
+  #gsNavBar {
+    background-color: #1c1c1c;
+    height: auto;
+    min-height: 37px;
+    padding-bottom: 5px;
+  }
+
+  .rNavBar {
+    top: 0;
+  }
+}
+
+/* Keep the view switcher and logo; drop the background colour and
+   thumbnail size controls that don't fit beside them on phones */
+@media screen and (max-width: 767px) {
+  #footerWrapper #colorPicker,
+  #footerWrapper #sliderView {
+    display: none;
+  }
+
+  .pearTitle {
+    width: auto;
+  }
+}

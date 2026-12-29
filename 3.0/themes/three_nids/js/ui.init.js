@@ -53,6 +53,22 @@ $(document).ready(function() {
     // Set equal height for album items and vertically align thumbnails/metadata
     $('.g-item').equal_heights().gallery_valign();
 
+    // Recalculate item heights when the grid width changes (e.g. phone rotation)
+    var grid_width = $("#g-album-grid").width();
+    var resize_timer;
+    $(window).on("resize", function() {
+      clearTimeout(resize_timer);
+      resize_timer = setTimeout(function() {
+        if ($("#g-album-grid").width() == grid_width) {
+          return;
+        }
+        grid_width = $("#g-album-grid").width();
+        $(".g-item .g-valign").css("margin-top", 0);
+        $(".g-item").css("height", "");
+        $(".g-item").equal_heights().gallery_valign();
+      }, 250);
+    });
+
     // Initialize thumbnail hover effect
     $(".g-item").hover(
       function() {

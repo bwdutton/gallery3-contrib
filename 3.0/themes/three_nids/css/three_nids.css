@@ -52,3 +52,12 @@
   width: 16px;
 }
 
+
+/* Responsive layout */
+
+@media screen and (max-width: 974px) {
+  #g-item-box #g-item-img {
+    height: auto;
+    max-width: 100%;
+  }
+}
