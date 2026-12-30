@@ -968,12 +968,13 @@ button {
 
 /* Rotate icon, ThemeRoller only provides one of these */
 
-.ui-icon-rotate-ccw {
-  background-position: -192px -64px;
+span.ui-icon-rotate-ccw {
+  background-position: 0px -64px;
 }
 
-.ui-icon-rotate-cw {
-  background-position: -208px -64px;
+span.ui-icon-rotate-cw {
+  background-position: 0px -64px;
+  transform: scaleX(-1);
 }
 
 .g-progress-bar {
@@ -1074,8 +1075,8 @@ div#g-action-status {
 
 #g-dialog .g-cancel {
   margin: 0 .3em;
-  padding: .2em;
   float: left;
+  padding: .2em;
 }
 
 #g-panel {
@@ -1095,14 +1096,10 @@ div#g-action-status {
   margin-left: 0;
 }
 
-/* Autocomplete  ~~~~~~~~~~ */
+/* Autocomplete overrides ~~~~~~~~~~ */
 
-.ac_loading {
-  background: white url('../images/loading-small.gif') right center no-repeat !important;
-}
-
-input.ui-autocomplete-input {
-  border-radius: 5px;
+.ui-autocomplete-loading {
+  background: #ffc url('../images/loading-small.gif') no-repeat center center !important;
 }
 
 ul.ui-autocomplete li.ui-menu-item {
