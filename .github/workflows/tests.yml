@@ -43,6 +43,8 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         run: composer install --no-progress --prefer-dist
 
       - name: linter
@@ -86,6 +88,8 @@ jobs:
           restore-keys: ${{ runner.os }}-phpcs-
 
       - name: Install dependencies
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         run: composer install --no-progress --prefer-dist
 
       - name: phpcs
