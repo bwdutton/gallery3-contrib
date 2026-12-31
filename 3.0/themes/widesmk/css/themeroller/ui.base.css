@@ -839,7 +839,7 @@ body .ui-tooltip {
 .ui-state-focus,
 .ui-widget-content .ui-state-focus,
 .ui-widget-header .ui-state-focus {
-	border: 1px solid #79b7e7;
+	border: none;
 	background: #222;
 	font-weight: bold;
 	color: #1d5987;

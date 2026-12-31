@@ -18,7 +18,7 @@
  * Foundation, Inc., 51 Franklin Street - Fifth Floor, Boston, MA  02110-1301, USA.
  */
 class arrow_nav_theme {
-	public function head($theme) {
+	public static function head($theme) {
 		return $theme->script("arrow_nav.js");
 	}
 }
