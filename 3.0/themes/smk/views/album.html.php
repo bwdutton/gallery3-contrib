@@ -6,12 +6,17 @@
   <div class="g-description"><?= nl2br(html::purify($item->description)) ?></div>
 </div>
 
+<?= $theme->paginator() ?>
+
 <ul id="g-album-grid" class="ui-helper-clearfix">
 <?php if (count($children)): ?>
   <?php foreach ($children as $child): ?>
-    <?php $item_class = "g-photo"; ?>
     <?php if ($child->is_album()): ?>
       <?php $item_class = "g-album"; ?>
+    <?php elseif ($child->is_movie()): ?>
+      <?php $item_class = "g-movie"; ?>
+    <?php else: ?>
+      <?php $item_class = "g-photo"; ?>
     <?php endif ?>
   <li id="g-item-id-<?= $child->id ?>" class="g-item <?= $item_class ?>">
     <?= $theme->thumb_top($child) ?>

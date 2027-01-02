@@ -1,5 +1,5 @@
 /**
- * Gallery 3 Wind Theme Screen Styles
+ * Gallery 3 SMK Theme Screen Styles
  *
  * @requires YUI reset, font, grids CSS
  *
@@ -12,7 +12,6 @@
  *   6)  Positioning and order
  *   7)  Navigation and menus
  *   8)  jQuery and jQuery UI
- *   9)  Right-to-left language styles
  */
 
 /** *******************************************************************
@@ -20,8 +19,8 @@
  **********************************************************************/
 
 body, html {
-  background-color: #111111;
-  color: #999999;
+  color: #bfbfbf;
+  background-color: #111;
   font-family: 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
@@ -83,6 +82,7 @@ h3 {
 /* Links ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 a,
+.g-menu a,
 #g-dialog a,
 .g-button,
 .g-button:hover,
@@ -90,19 +90,15 @@ a,
 a.ui-state-hover,
 input.ui-state-hover,
 button.ui-state-hover {
-  color: #999999 !important;
+  color: #bfbfbf !important;
   cursor: pointer !important;
   text-decoration: none;
   -moz-outline-style: none;
 }
 
 .g-menu a {
-  background-color: #222222;
-  color: #999999 !important;
-  border-color: #444444;
-  cursor: pointer !important;
-  text-decoration: none;
-  -moz-outline-style: none;
+  background-color: #222;
+  border-color: #444;
 }
 
 a:hover,
@@ -112,16 +108,34 @@ a:hover,
 
 .g-menu a:hover {
   text-decoration: none;
-  background-color: #111111;
+  background-color: #111;
 }
 
 #g-dialog #g-action-status li {
-  width: 400px;
+  width: 434px;
   white-space: normal;
   padding-left: 32px;
 }
 
+/* Lists ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+ul.g-text li,
+.g-text ul li {
+  list-style-type: disc;
+}
+
+ol.g-text li,
+.g-text ol li {
+  list-style-type: decimal;
+}
+
+.g-text li,
+.g-text li {
+  margin-left: 1em;
+}
+
 /* Forms ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 form {
   margin: 0;
 }
@@ -138,6 +152,7 @@ fieldset {
 }
 
 legend {
+  color: inherit;
   font-weight: bold;
   margin: 0;
   padding: 0 .2em;
@@ -152,12 +167,13 @@ input[type="hidden"] {
 input.textbox,
 input[type="text"],
 input[type="password"],
-textarea {
+select, textarea {
   border: 1px solid #e8e8e8;
   border-top-color: #ccc;
   border-left-color: #ccc;
   clear: both;
-  color: #333;
+  color: #bfbfbf;
+  background: #444;
   width: 50%;
 }
 
@@ -269,6 +285,10 @@ input[readonly] {
   width: 100%;
 }
 
+.g-short-form .submit {
+  padding: .3em .6em;
+}
+
 .g-short-form .textbox.g-error {
   border: 1px solid #f00;
   color: #f00;
@@ -277,7 +297,8 @@ input[readonly] {
 
 .g-short-form .g-cancel {
   display: block;
-  margin: .3em .8em;
+  margin: 0em .8em;
+  padding: .3em .6em;
 }
 
 #g-sidebar .g-short-form li {
@@ -312,6 +333,7 @@ td {
 }
 
 /* Text ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 .g-text-small {
   font-size: .8em;
 }
@@ -329,7 +351,7 @@ td {
  *********************************************************************/
 
 .g-block h2 {
-  background-color: #111111;
+  background-color: #111;
   padding: .3em .8em;
 }
 
@@ -342,6 +364,7 @@ td {
  *********************************************************************/
 
 /* Dimension and scale ~~~~~~~~~~~~~~~~~~~ */
+
 .g-one-quarter {
   width: 25%;
 }
@@ -369,8 +392,8 @@ td {
 /* View container ~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .g-view {
-  background-color: #222222;
-  border: 1px solid #444444;
+  background-color: #222;
+  border: 1px solid #444;
   border-bottom: none;
 }
 
@@ -381,8 +404,8 @@ td {
 }
 
 #g-banner {
-  background-color: #333333;
-  border-bottom: 1px solid #444444;
+  background-color: #333;
+  border-bottom: 1px solid #444;
   min-height: 5em;
   padding: 1em 20px;
   position: relative;
@@ -391,6 +414,7 @@ td {
 #g-content {
   padding-left: 20px;
   position: relative;
+  box-sizing: border-box;
   width: 696px;
 }
 
@@ -400,8 +424,8 @@ td {
 }
 
 #g-footer {
-  background-color: #333333;
-  border-top: 1px solid #444444;
+  background-color: #333;
+  border-top: 1px solid #444;
   margin-top: 20px;
   padding: 10px 20px;
 }
@@ -420,8 +444,9 @@ td {
 
 #g-banner #g-quick-search-form input[type='text'] {
   width: 17em;
-  background-color: #444444;
-  color: #999999;
+  color: #bfbfbf;
+  background-color: #444;
+  font-size: 100%;
 }
 
 #g-content .g-block h2 {
@@ -433,6 +458,8 @@ td {
 
 #g-sidebar .g-block-content {
   padding-left: 1em;
+  overflow: clip;
+  overflow-wrap: anywhere;
 }
 
 #g-sidebar #g-image-block {
@@ -448,12 +475,14 @@ td {
 }
 
 #g-content #g-album-grid .g-item {
-  background-color: #333333;
-  border: 1px solid #444444;
+  background-color: #333;
+  border: 1px solid #444;
   float: left;
   padding: .6em 8px;
   position: relative;
   text-align: center;
+  overflow: clip;
+  overflow-wrap: anywhere;
   width: 213px;
   z-index: 1;
 }
@@ -463,13 +492,14 @@ td {
 }
 
 #g-content .g-photo h2,
+#g-content .g-movie h2,
 #g-content .g-item .g-metadata {
   display: none;
   margin-bottom: .6em;
 }
 
 #g-content #g-album-grid .g-album {
-  background-color: #333333;
+  background-color: #333;
 }
 
 #g-content #g-album-grid .g-album h2 span.g-album {
@@ -481,7 +511,7 @@ td {
 }
 
 #g-content #g-album-grid .g-hover-item {
-  background-color: #333333;
+  background-color: #333;
   border: 1px solid #000;
   position: absolute !important;
   z-index: 1000 !important;
@@ -510,6 +540,8 @@ td {
 #g-item {
   position: relative;
   width: 100%;
+  overflow: clip;
+  overflow-wrap: anywhere;
 }
 
 #g-item #g-photo,
@@ -519,9 +551,16 @@ td {
 }
 
 #g-item img.g-resize,
-#g-item a.g-movie {
+#g-item .g-movie {
   display: block;
   margin: 0 auto;
+  max-width: 100%;
+}
+
+img.g-thumbnail,
+#g-item img.g-resize,
+#g-item #g-photo img {
+  height: auto;
 }
 
 /* Footer content ~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -536,7 +575,8 @@ td {
   background-color: #fff;
 }
 
-/* Permissions ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* Permissions ~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 #g-edit-permissions-form td {
   background-image: none;
 }
@@ -554,12 +594,11 @@ td {
 }
 
 #g-permissions .g-breadcrumbs a {
-  border: 1px solid #fff;
+  border-bottom: 1px dotted #ccc;
 }
 
 #g-permissions .g-active a {
-  border: 1px solid #ddd;
-  background: #eee;
+  background: #222;
 }
 
 /** *******************************************************************
@@ -644,19 +683,21 @@ tr.g-error td.g-error,
 .g-success,
 .g-allowed,
 #g-add-photos-status .g-success {
+  color: #666;
   background: #d9efc2 url('../images/ico-success.png') no-repeat .4em 50%;
 }
 
 tr.g-success {
-	background-image: none;
+  background-image: none;
 }
 
 tr.g-success td.g-success {
-	background-image: url('../images/ico-success.png');
+  background-image: url('../images/ico-success.png');
 }
 
 .g-warning,
 tr.g-warning td.g-warning {
+  color: #666;
   background: #fcf9ce url('../images/ico-warning.png') no-repeat .4em 50%;
 }
 
@@ -672,11 +713,11 @@ form .g-error {
 }
 
 .g-installed {
-  background-color: #eeeeee;
+  background-color: #eee;
 }
 
 .g-default {
-  background-color: #444444;
+  background-color: #444;
   font-weight: bold;
 }
 
@@ -790,7 +831,7 @@ form .g-error {
 .g-context-menu li a {
   display: block;
   line-height: 1.6em;
-  background-color: #222222;
+  background-color: #222;
 }
 
 .g-hover-item .g-context-menu {
@@ -837,6 +878,7 @@ form .g-error {
 /** *******************************************************************
  *  8) jQuery and jQuery UI
  *********************************************************************/
+
 /* Generic block container ~~~~~~~~~~~~~~~ */
 
 .g-block {
@@ -848,18 +890,19 @@ form .g-error {
 }
 
 /* Superfish menu overrides ~~~~~~~~~~~~~~ */
+
 .sf-menu ul {
-	width: 12em;
+  width: 12em;
 }
 
 ul.sf-menu li li:hover ul,
 ul.sf-menu li li.sfHover ul {
-	left:	12em;
+  left: 12em;
 }
 
 ul.sf-menu li li li:hover ul,
 ul.sf-menu li li li.sfHover ul {
-	left: 12em;
+  left: 12em;
 }
 
 .sf-menu li li,
@@ -925,18 +968,19 @@ button {
 
 /* Rotate icon, ThemeRoller only provides one of these */
 
-.ui-icon-rotate-ccw {
-  background-position: -192px -64px;
+span.ui-icon-rotate-ccw {
+  background-position: 0px -64px;
 }
 
-.ui-icon-rotate-cw {
-  background-position: -208px -64px;
+span.ui-icon-rotate-cw {
+  background-position: 0px -64px;
+  transform: scaleX(-1);
 }
 
 .g-progress-bar {
   height: 1em;
   width: 100%;
-  margin-top: .5em;
+  margin: .5em 0;
   display: inline-block;
 }
 
@@ -1030,7 +1074,9 @@ div#g-action-status {
 }
 
 #g-dialog .g-cancel {
-  margin: .4em 1em;
+  margin: 0 .3em;
+  float: left;
+  padding: .2em;
 }
 
 #g-panel {
@@ -1050,327 +1096,114 @@ div#g-action-status {
   margin-left: 0;
 }
 
-/* Autocomplete  ~~~~~~~~~~ */
-.ac_loading {
-  background: white url('../images/loading-small.gif') right center no-repeat !important;
+/* Autocomplete overrides ~~~~~~~~~~ */
+
+.ui-autocomplete-loading {
+  background: #ffc url('../images/loading-small.gif') no-repeat center center !important;
+}
+
+ul.ui-autocomplete li.ui-menu-item {
+  background: #444;
+}
+
+/* Dropzone CSS overrides ~~~~~~~~~~ */
+
+.dropzone {
+  background: #222 !important;
 }
 
 /** *******************************************************************
- *  9) Right to left language styles
+ *  9) Responsive layout
+ *
+ *  Shared grid rules live in lib/gallery.responsive.css
  *********************************************************************/
 
-.rtl {
-  direction: rtl;
+@media screen and (max-width: 974px) {
+  #g-content {
+    padding-left: 10px;
+    width: auto;
+  }
+
+  #g-content #g-album-grid .g-item {
+    padding: .6em 4px;
+  }
+
+  #g-item img.g-resize,
+  #g-item #g-photo img {
+    height: auto;
+    max-width: 100%;
+  }
 }
 
-.rtl #g-header,
-.rtl #g-content,
-.rtl #g-sidebar,
-.rtl #g-footer,
-.rtl caption,
-.rtl th,
-.rtl #g-dialog,
-.rtl .g-context-menu li a,
-.rtl .g-message-box li,
-.rtl #g-site-status li {
-  text-align: right;
-}
+@media screen and (max-width: 835px) {
+  #g-banner {
+    min-height: 0;
+    padding: .8em 10px;
+  }
 
-.rtl .g-text-right {
-  text-align: left;
-}
+  #g-banner #g-quick-search-form {
+    clear: both;
+    float: none;
+    margin-top: .5em;
+  }
 
-.rtl .g-error,
-.rtl .g-info,
-.rtl .g-success,
-.rtl .g-warning,
-.rtl #g-add-photos-status .g-success,
-.rtl #g-add-photos-status .g-error {
-  background-position: center right;
-  padding-right: 30px !important;
-}
+  #g-banner #g-quick-search-form ul {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
 
-.rtl form li.g-error,
-.rtl form li.g-info,
-.rtl form li.g-success,
-.rtl form li.g-warning {
-  padding-right: 0 !important;
-}
+  #g-banner #g-quick-search-form li:first-child {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+  }
 
-.rtl .g-left,
-.rtl .g-inline li,
-.rtl #g-content #g-album-grid .g-item,
-.rtl .sf-menu li,
-.rtl .g-breadcrumbs li,
-.rtl .g-paginator li,
-.rtl .g-buttonset li,
-.rtl .ui-icon-left .ui-icon,
-.rtl .g-short-form li,
-.rtl form ul ul li,
-.rtl input[type="submit"],
-.rtl input[type="reset"],
-.rtl input.checkbox,
-.rtl input[type=checkbox],
-.rtl input.radio,
-.rtl input[type=radio] {
-  float: right;
-}
+  #g-banner #g-quick-search-form input[type='text'] {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    width: 100%;
+  }
 
-.rtl .g-right,
-.rtl .ui-icon-right .ui-icon {
-  float: left;
-}
+  #g-site-menu {
+    clear: both;
+    margin-top: .8em;
+    position: static;
+  }
 
-.rtl .g-inline li {
-  margin-right: 1em;
-}
+  .g-breadcrumbs {
+    padding: 0 10px;
+  }
 
-.rtl .g-inline li.g-first {
-  margin-right: 0;
-}
+  .g-breadcrumbs li {
+    padding-top: .5em;
+    padding-bottom: .5em;
+  }
 
-.rtl .g-breadcrumbs li {
-  background: transparent url('../images/ico-separator-rtl.gif') no-repeat scroll right center;
-  padding: 1em 18px 1em 8px;
-}
+  #g-content {
+    margin-right: 0;
+    padding-left: 10px;
+  }
 
-.rtl .g-breadcrumbs .g-first {
-  background: none;
-  padding-right: 0;
-}
+  #g-sidebar {
+    padding: 0 10px;
+  }
 
-.rtl input.checkbox {
-  margin-left: .4em;
-}
+  #g-footer {
+    padding: 10px;
+  }
 
-.rtl #g-add-comment {
-  right: inherit;
-  left: 0;
-}
+  /* Two thumbnails per row; overrides the per-album width set in page.html.php */
+  body .g-view #g-content #g-album-grid .g-item {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    padding: .6em 4px;
+    width: 50%;
+  }
 
-.rtl .ui-icon-left .ui-icon {
-  margin-left: .2em;
-}
-
-.rtl .ui-icon-right .ui-icon {
-  margin-right: .2em;
-}
-
-/* RTL Corner radius ~~~~~~~~~~~~~~~~~~~~~~ */
-.rtl .g-buttonset .ui-corner-tl {
-	-moz-border-radius-topleft: 0;
-	-webkit-border-top-left-radius: 0;
-	border-top-left-radius: 0;
-	-moz-border-radius-topright: 5px !important;
-	-webkit-border-top-right-radius: 5px !important;
-	border-top-right-radius: 5px !important;
-}
-
-.rtl .g-buttonset .ui-corner-tr {
-	-moz-border-radius-topright: 0;
-	-webkit-border-top-right-radius: 0;
-	border-top-right-radius: 0;
-	-moz-border-radius-topleft: 5px !important;
-	-webkit-border-top-left-radius: 5px !important;
-	border-top-left-radius: 5px !important;
-}
-
-.rtl .g-buttonset .ui-corner-bl {
-	-moz-border-radius-bottomleft: 0;
-	-webkit-border-bottom-left-radius: 0;
-	border-bottom-left-radius: 0;
-	-moz-border-radius-bottomright: 5px !important;
-	-webkit-border-bottom-right-radius: 5px !important;
-	border-bottom-right-radius: 5px !important;
-}
-
-.rtl .g-buttonset .ui-corner-br {
-	-moz-border-radius-bottomright: 0;
-	-webkit-border-bottom-right-radius: 0;
-	border-bottom-right-radius: 0;
-	-moz-border-radius-bottomleft: 5px !important;
-	-webkit-border-bottom-left-radius: 5px !important;
-	border-bottom-left-radius: 5px !important;
-}
-
-.rtl .g-buttonset .ui-corner-right,
-.rtl .ui-progressbar .ui-corner-right {
-	-moz-border-radius-topright: 0;
-	-webkit-border-top-right-radius: 0;
-	border-top-right-radius: 0;
-	-moz-border-radius-topleft: 5px !important;
-	-webkit-border-top-left-radius: 5px !important;
-	border-top-left-radius: 5px !important;
-	-moz-border-radius-bottomright: 0;
-	-webkit-border-bottom-right-radius: 0;
-	border-bottom-right-radius: 0;
-	-moz-border-radius-bottomleft: 5px !important;
-	-webkit-border-bottom-left-radius: 5px !important;
-	border-bottom-left-radius: 5px !important;
-}
-
-.rtl .g-buttonset .ui-corner-left,
-.rtl .ui-progressbar .ui-corner-left {
-	-moz-border-radius-topleft: 0;
-	-webkit-border-top-left-radius: 0;
-	border-top-left-radius: 0;
-	-moz-border-radius-topright: 5px !important;
-	-webkit-border-top-right-radius: 5px !important;
-	border-top-right-radius: 5px !important;
-	-moz-border-radius-bottomleft: 0;
-	-webkit-border-bottom-left-radius: 0;
-	border-bottom-left-radius: 0;
-	-moz-border-radius-bottomright: 5px !important;
-	-webkit-border-bottom-right-radius: 5px !important;
-	border-bottom-right-radius: 5px !important;
-}
-
-/* RTL Superfish ~~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-.rtl .sf-menu a {
-    border-left: none;
-	border-right:1px solid #fff;
-}
-
-.rtl .sf-menu a.sf-with-ul {
-	padding-left: 2.25em;
-	padding-right: 1em;
-}
-
-.rtl .sf-sub-indicator {
-	left: .75em !important;
-    right: auto;
-	background: url('../../../lib/superfish/images/arrows-ffffff-rtl.png') no-repeat -10px -100px; /* 8-bit indexed alpha png. IE6 gets solid image only */
-}
-.rtl a > .sf-sub-indicator {  /* give all except IE6 the correct values */
-	top:			.8em;
-	background-position: -10px -100px; /* use translucent arrow for modern browsers*/
-}
-/* apply hovers to modern browsers */
-.rtl a:focus > .sf-sub-indicator,
-.rtl a:hover > .sf-sub-indicator,
-.rtl a:active > .sf-sub-indicator,
-.rtl li:hover > a > .sf-sub-indicator,
-.rtl li.sfHover > a > .sf-sub-indicator {
-	background-position: 0 -100px; /* arrow hovers for modern browsers*/
-}
-
-/* point right for anchors in subs */
-.rtl .sf-menu ul .sf-sub-indicator { background-position:  0 0; }
-.rtl .sf-menu ul a > .sf-sub-indicator { background-position:  -10px 0; }
-/* apply hovers to modern browsers */
-.rtl .sf-menu ul a:focus > .sf-sub-indicator,
-.rtl .sf-menu ul a:hover > .sf-sub-indicator,
-.rtl .sf-menu ul a:active > .sf-sub-indicator,
-.rtl .sf-menu ul li:hover > a > .sf-sub-indicator,
-.rtl .sf-menu ul li.sfHover > a > .sf-sub-indicator {
-	background-position: 0 0; /* arrow hovers for modern browsers*/
-}
-
-.rtl .sf-menu li:hover ul,
-.rtl .sf-menu li.sfHover ul {
-	right: 0;
-	left: auto;
-}
-
-.rtl ul.sf-menu li li:hover ul,
-.rtl ul.sf-menu li li.sfHover ul {
-	right:	12em; /* match ul width */
-	left: auto;
-}
-.rtl ul.sf-menu li li li:hover ul,
-.rtl ul.sf-menu li li li.sfHover ul {
-	right:	12em; /* match ul width */
-	left: auto;
-}
-
-/*** shadows for all but IE6 ***/
-.rtl .sf-shadow ul {
-	background:	url('../../../lib/superfish/images/shadow.png') no-repeat bottom left;
-	padding: 0 0 9px 8px;
-	border-top-right-radius: 0;
-	border-bottom-left-radius: 0;
-	-moz-border-radius-topright: 0;
-	-moz-border-radius-bottomleft: 0;
-	-webkit-border-top-right-radius: 0;
-	-webkit-border-bottom-left-radius: 0;
-	-moz-border-radius-topleft: 17px;
-	-moz-border-radius-bottomright: 17px;
-	-webkit-border-top-left-radius: 17px;
-	-webkit-border-bottom-right-radius: 17px;
-	border-top-left-radius: 17px;
-	border-bottom-right-radius: 17px;
-}
-
-/* RTL ThemeRoller ~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-.rtl .ui-dialog .ui-dialog-titlebar {
-  padding: 0.5em 1em 0.3em 0.3em;
-}
-
-.rtl .ui-dialog .ui-dialog-title {
-  float: right;
-}
-
-.rtl .ui-dialog .ui-dialog-titlebar-close {
-  left: 0.3em;
-  right: auto;
-}
-
-
-/* RTL paginator ~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-
-.rtl .g-paginator .g-info {
-  width: 35%;
-}
-
-.rtl .g-paginator .g-text-right {
-  margin-left: 0;
-}
-
-.rtl .g-paginator .ui-icon-seek-end {
-  background-position: -80px -160px;
-}
-
-.rtl .g-paginator .ui-icon-seek-next {
-  background-position: -48px -160px;
-}
-
-.rtl .g-paginator .ui-icon-seek-prev {
-  background-position: -32px -160px;
-}
-
-.rtl .g-paginator .ui-icon-seek-first {
-  background-position: -64px -160px;
-}
-
-.rtl #g-header #g-login-menu,
-.rtl #g-header #g-quick-search-form {
-  clear: left;
-  float: left;
-}
-
-.rtl #g-header #g-login-menu li {
-  margin-left: 0;
-  padding-left: 0;
-  padding-right: 1.2em;
-}
-
-.rtl #g-site-menu {
-  left: auto;
-  right: 150px;
-}
-
-.rtl #g-view-menu #g-slideshow-link {
-  background-image: url('../images/ico-view-slideshow-rtl.png');
-}
-
-.rtl #g-sidebar .g-block-content {
-  padding-right: 1em;
-  padding-left: 0;
-}
-
-.rtl #g-footer #g-credits li {
-  padding-left: 1.2em !important;
-  padding-right: 0;
+  .g-paginator li {
+    font-size: .9em;
+  }
 }

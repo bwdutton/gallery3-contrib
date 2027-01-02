@@ -4,26 +4,28 @@
 <html xmlns="http://www.w3.org/1999/xhtml" <?= $theme->html_attributes() ?> xml:lang="en" lang="en">
   <head>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <?php $theme->start_combining("script,css") ?>
     <title>
       <?php if ($page_title): ?>
         <?= $page_title ?>
       <?php else: ?>
         <?php if ($theme->item()): ?>
-          <?= $theme->item()->title ?>
+          <?= html::purify($theme->item()->title) ?>
         <?php elseif ($theme->tag()): ?>
           <?= t("Photos tagged with %tag_title", ["tag_title" => $theme->tag()->name]) ?>
         <?php else: /* Not an item, not a tag, no page_title specified.  Help! */ ?>
-          <?= item::root()->title ?>
+          <?= html::purify(item::root()->title) ?>
         <?php endif ?>
       <?php endif ?>
     </title>
     <link rel="shortcut icon"
           href="<?= url::file(module::get_var("gallery", "favicon_url")) ?>"
           type="image/x-icon" />
-
+    <link rel="apple-touch-icon-precomposed"
+          href="<?= url::file(module::get_var("gallery", "apple_touch_icon_url")) ?>" />
     <?php if ($theme->page_type == "collection"): ?>
-      <?php if ($thumb_proportion != 1): ?>
+      <?php if (($thumb_proportion = $theme->thumb_proportion($theme->item(), 100, "width")) != 1): ?>
         <?php $new_width = round($thumb_proportion * 213) ?>
         <?php $new_height = round($thumb_proportion * 240) ?>
         <style type="text/css">
@@ -65,16 +67,20 @@
     <?= $theme->css("superfish/css/superfish.css") ?>
     <?= $theme->css("themeroller/ui.base.css") ?>
     <?= $theme->css("screen.css") ?>
+    <?php if (locales::is_rtl()): ?>
+    <?= $theme->css("screen-rtl.css") ?>
+    <?php endif; ?>
+    <?= $theme->css("gallery.responsive.css") ?>
     <!--[if lte IE 8]>
     <link rel="stylesheet" type="text/css" href="<?= $theme->url("css/fix-ie.css") ?>"
           media="screen,print,projection" />
     <![endif]-->
 
-    <!-- LOOKING FOR YOUR JAVASCRIPT? It's all been combined into the link below -->
-    <?= $theme->get_combined("script") ?>
-
     <!-- LOOKING FOR YOUR CSS? It's all been combined into the link below -->
     <?= $theme->get_combined("css") ?>
+
+    <!-- LOOKING FOR YOUR JAVASCRIPT? It's all been combined into the link below -->
+    <?= $theme->get_combined("script") ?>
   </head>
 
   <body <?= $theme->body_attributes() ?>>
@@ -102,28 +108,16 @@
           <?= $theme->header_bottom() ?>
         </div>
 
-        <?php if ($theme->item() && !empty($parents)): ?>
+        <?php if (!empty($breadcrumbs)): ?>
         <ul class="g-breadcrumbs">
-          <?php $i = 0 ?>
-          <?php foreach ($parents as $parent): ?>
-          <li<?php if ($i == 0) print " class=\"g-first\"" ?>>
-            <?php // Adding ?show=<id> causes Gallery3 to display the page
-               // containing that photo.  For now, we just do it for
-               // the immediate parent so that when you go back up a
-               // level you're on the right page. ?>
-            <a href="<?= $parent->url($parent->id == $theme->item()->parent_id ?
-                     "show={$theme->item()->id}" : null) ?>">
-              <?php // limit the title length to something reasonable (defaults to 15) ?>
-              <?= html::purify(text::limit_chars($parent->title,
-                    module::get_var("gallery", "visible_title_length"))) ?>
-            </a>
-          </li>
-          <?php $i++ ?>
+          <?php foreach ($breadcrumbs as $breadcrumb): ?>
+           <li class="<?= $breadcrumb->last ? "g-active" : "" ?>
+                      <?= $breadcrumb->first ? "g-first" : "" ?>">
+            <?php if (!$breadcrumb->last): ?> <a href="<?= $breadcrumb->url ?>"><?php endif ?>
+            <?= html::purify(text::limit_chars($breadcrumb->title, module::get_var("gallery", "visible_title_length"))) ?>
+            <?php if (!$breadcrumb->last): ?></a><?php endif ?>
+           </li>
           <?php endforeach ?>
-          <li class="g-active<?php if ($i == 0) print " g-first" ?>">
-            <?= html::purify(text::limit_chars($theme->item()->title,
-                  module::get_var("gallery", "visible_title_length"))) ?>
-          </li>
         </ul>
         <?php endif ?>
       </div>
@@ -137,7 +131,7 @@
           </div>
         </div>
         <div id="g-sidebar" class="yui-b">
-          <?php if ($theme->page_subtype != "login"): ?>
+          <?php if (!in_array($theme->page_subtype, ["login", "error"])): ?>
           <?= new View("sidebar.html") ?>
           <?php endif ?>
         </div>
